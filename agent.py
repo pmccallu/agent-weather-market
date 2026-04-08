@@ -81,7 +81,7 @@ def get_la_weather(location: str = "Los Angeles, CA") -> str:
     resp.raise_for_status()
     hourly = resp.json()["hourly"]
 
-    lines = ["Доброго ранку, красунечко!\n\n36-Hour Forecast — Los Angeles, CA\n"]
+    lines = ["36-Hour Forecast — Los Angeles, CA\\n"]
     for i, t in enumerate(hourly["time"][:36]):
         dt = datetime.fromisoformat(t)
         condition = _WMO.get(hourly["weathercode"][i], f"Code {hourly['weathercode'][i]}")
@@ -96,24 +96,6 @@ def get_la_weather(location: str = "Los Angeles, CA") -> str:
     return "\n".join(lines)
 
 
-@beta_tool
-def calculate(expression: str) -> str:
-    """Evaluate a simple math expression safely.
-
-    Args:
-        expression: A math expression, e.g. '2 + 2' or '100 * 1.15'
-    """
-    try:
-        # safe_eval: only allow numbers and basic operators
-        allowed = set("0123456789+-*/.() ")
-        if not all(c in allowed for c in expression):
-            return "Error: only basic math operators allowed"
-        result = eval(expression, {"__builtins__": {}})  # noqa: S307
-        return str(result)
-    except Exception as e:
-        return f"Error: {e}"
-
-
 # --- Run the agent ---
 
 def run_agent(user_message: str) -> None:
@@ -123,7 +105,7 @@ def run_agent(user_message: str) -> None:
     runner = client.beta.messages.tool_runner(
         model="claude-opus-4-6",
         max_tokens=16000,
-        tools=[get_weather, get_la_weather, calculate],
+        tools=[get_weather, get_la_weather],
         messages=[{"role": "user", "content": user_message}],
     )
 
@@ -134,7 +116,5 @@ def run_agent(user_message: str) -> None:
 
 
 if __name__ == "__main__":
-    # Try a few prompts
-    run_agent("What's the weather like in Paris and Tokyo?")
-    run_agent("If I have $1,250 and spend 18% of it, how much is left?")
-    run_agent("What's the weather in London, and what's 15% tip on a £45 bill?")
+    run_agent("What's the weather like in Landaff, NH?")
+    run_agent("What's the weather like in Los Angeles?")

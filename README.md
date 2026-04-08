@@ -16,7 +16,7 @@ A Claude-powered agent that sends daily morning emails with a 48-hour weather fo
 - Sends a formatted HTML email every morning at 6:05am
 
 ### Claude Agent (`agent.py`)
-- Interactive agent with `get_weather`, `get_la_weather`, and `calculate` tools
+- Interactive agent with `get_weather` and `get_la_weather` tools
 - Uses `claude-opus-4-6` via the Anthropic beta tool runner
 
 ## Setup
