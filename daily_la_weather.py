@@ -18,7 +18,6 @@ LONGITUDE = -118.2437
 SENDER = "your-gmail@gmail.com"
 RECIPIENTS = ["recipient@example.com"]
 
-GREETING = "Доброго ранку! Нехай сьогоднішній день принесе тобі лише радість і щастя!"
 
 WMO = {
     0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
@@ -130,7 +129,6 @@ def build_email(data: dict) -> tuple[str, str]:
     html = f"""<!DOCTYPE html>
 <html>
 <body style="font-family:Arial,sans-serif;max-width:720px;margin:auto;padding:16px">
-  <p style="font-size:22px;font-weight:bold;color:#c0392b;margin-bottom:4px">{GREETING}</p>
   <h1 style="color:#5c3a1a;border-bottom:2px solid #f5e8dc;padding-bottom:8px;margin-top:4px">
     36-Hour Forecast &mdash; Los Angeles, CA
   </h1>
